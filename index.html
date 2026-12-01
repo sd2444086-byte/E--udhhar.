@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1554a0">
+<meta name="description" content="E-उधार - आपके व्यवसाय का भरोसेमंद साथी">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<title>E-उधार</title>
+<style>
+:root{--blue:#1554a0;--blue2:#0d3f7c;--ink:#182b45;--muted:#718096;--line:#e8edf4;--soft:#f4f8ff;--green:#19845b;--red:#d84b55;--gold:#c99b42}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+#splash{position:fixed;inset:0;background:linear-gradient(145deg,#0d3f7c,#1d65b5);display:flex;align-items:center;justify-content:center;z-index:20;color:#fff;transition:opacity .35s}
+.splash-wrap{text-align:center}.splash-logo{width:86px;height:86px;border:1px solid #ffffff70;border-radius:26px;display:grid;place-items:center;font-size:42px;font-weight:800;color:#f5d88e;box-shadow:0 15px 40px #001b453d;margin:auto}.splash-wrap h1{margin:17px 0 4px;font-size:30px}.splash-wrap p{margin:0;color:#d9e8fa;font-size:13px}
+.screen{display:none;min-height:100vh;padding:24px 16px 40px;position:relative;overflow:hidden}.screen.active{display:flex;align-items:center;justify-content:center}
+.watermark{position:fixed;right:-35px;bottom:70px;font-size:260px;font-weight:900;color:rgba(21,84,160,.025);line-height:1;pointer-events:none;z-index:0;user-select:none}
+.panel{position:relative;z-index:1;width:min(100%,440px);background:#fff;border:1px solid var(--line);border-radius:25px;padding:26px 22px;box-shadow:0 16px 45px rgba(24,53,91,.08)}
+.brand{text-align:center;margin-bottom:22px}.brand-mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#1554a0,#2b78c8);color:#f6d98f;display:grid;place-items:center;font-weight:900;font-size:27px;margin:0 auto 10px;box-shadow:0 8px 20px #1554a02a}.brand h1{margin:0;color:var(--blue);font-size:25px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+h2{margin:0 0 7px;font-size:23px;color:var(--ink)}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.field{margin:14px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#41536b}.field input,.field select{width:100%;border:1px solid #dfe6ef;border-radius:12px;padding:13px 14px;outline:none;background:#fff;color:var(--ink)}.field input:focus,.field select:focus{border-color:#6a9bd1;box-shadow:0 0 0 3px #1554a014}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:700}.primary{background:var(--blue);color:#fff;box-shadow:0 7px 16px #1554a025}.primary:active{transform:translateY(1px)}.wide{width:100%}.linkbtn{border:0;background:none;color:var(--blue);font-weight:700;padding:12px}.center{text-align:center}.hidden{display:none!important}
+#app{display:none;min-height:100vh;background:#fff;padding-bottom:78px;position:relative}.app-head{position:relative;z-index:1;padding:18px 18px 8px;display:flex;align-items:center;justify-content:space-between}.app-brand{display:flex;align-items:center;gap:10px}.app-brand .brand-mark{width:42px;height:42px;border-radius:13px;margin:0;font-size:21px}.app-brand strong{font-size:20px;color:var(--blue)}.app-brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.3px}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;color:var(--blue)}
+.content{position:relative;z-index:1;padding:10px 16px 20px;max-width:760px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 16px}.welcome h2{font-size:20px;margin:0}.welcome p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.balance{background:linear-gradient(120deg,#104783,#1d68b4);border-radius:21px;color:#fff;padding:20px;box-shadow:0 12px 28px #1554a026;position:relative;overflow:hidden}.balance:after{content:"E";position:absolute;right:8px;bottom:-42px;font-size:170px;font-weight:900;color:#ffffff0c}.balance small{color:#d8e7f8;font-size:11px;letter-spacing:.7px}.balance h1{font-size:32px;margin:8px 0 4px;position:relative;z-index:1}.balance p{margin:0;color:#d8e7f8;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:13px 0}.stat{border:1px solid var(--line);border-radius:17px;padding:15px;background:#fff;box-shadow:0 5px 16px #1b36550a}.stat .ico{width:34px;height:34px;border-radius:11px;background:var(--soft);display:grid;place-items:center;color:var(--blue);font-size:17px}.stat strong{display:block;font-size:21px;margin:9px 0 2px}.stat span{font-size:11px;color:var(--muted)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}.section-title h3{font-size:15px;margin:0}.section-title button{border:0;background:none;color:var(--blue);font-size:12px;font-weight:700}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{border:1px solid #e5ebf3;border-radius:15px;background:#fff;padding:14px 5px;text-align:center;color:var(--blue);font-size:12px;font-weight:700;box-shadow:0 5px 14px #1b365508}.action b{display:block;font-size:21px;margin-bottom:5px}
+.activity{border:1px solid var(--line);border-radius:16px;padding:13px;background:#fff}.activity-row{display:flex;align-items:center;gap:10px;padding:9px 0}.activity-row+.activity-row{border-top:1px solid var(--line)}.activity-icon{width:34px;height:34px;border-radius:50%;background:#edf7f1;color:var(--green);display:grid;place-items:center}.activity-row strong{font-size:13px}.activity-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.amount{margin-left:auto;font-weight:800;color:var(--green);font-size:13px}
+.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:center;margin:12px 0 16px}.page-head h2{font-size:21px}.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.customer{border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:9px;display:flex;align-items:center;gap:11px;background:#fff}.avatar{width:42px;height:42px;border-radius:14px;background:#edf4fd;color:var(--blue);display:grid;place-items:center;font-weight:800}.customer-info{flex:1;min-width:0}.customer-info strong{font-size:14px}.customer-info small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.customer-balance{text-align:right;font-weight:800;font-size:13px}.customer-balance small{display:block;color:var(--muted);font-weight:500;font-size:10px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.navitem{border:0;background:none;color:#8794a5;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:54px}.navitem b{font-size:19px;font-weight:500}.navitem.active{color:var(--blue);font-weight:800}
+.modal{position:fixed;inset:0;background:#10243c66;z-index:10;display:none;align-items:flex-end;justify-content:center;padding:14px}.modal.show{display:flex}.modal-card{background:#fff;border-radius:22px 22px 18px 18px;padding:22px;width:min(100%,480px);max-height:88vh;overflow:auto}.modal-card h3{margin:0 0 15px}.modal-actions{display:flex;gap:9px;margin-top:15px}.modal-actions button{flex:1}
+.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:13px}
+@media(min-width:700px){.content{padding-top:20px}.stats{grid-template-columns:repeat(4,1fr)}.screen{padding-top:50px}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="splash-wrap"><div class="splash-logo">E</div><h1>E-उधार</h1><p>आपके व्यवसाय का भरोसेमंद साथी</p></div></div>
+<div class="watermark">E</div>
+
+<section id="createScreen" class="screen">
+ <div class="panel">
+  <div class="brand"><div class="brand-mark">E</div><h1>E-उधार</h1><p>आपके व्यवसाय का भरोसेमंद साथी</p></div>
+  <h2>Create Account</h2><p class="sub">अपना नया व्यवसाय अकाउंट बनाएँ</p>
+  <form id="createForm">
+   <div class="field"><label>व्यवसाय का नाम</label><input id="businessName" placeholder="अपने व्यवसाय का नाम लिखें" required></div>
+   <div class="field"><label>मालिक का नाम</label><input id="ownerName" placeholder="अपना नाम लिखें" required></div>
+   <div class="field"><label>मोबाइल नंबर</label><input id="phone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required></div>
+   <div class="field"><label>व्यवसाय का प्रकार</label><select id="businessType" required><option value="">व्यवसाय चुनें</option><option>किराना स्टोर</option><option>कपड़ों की दुकान</option><option>मेडिकल स्टोर</option><option>हार्डवेयर</option><option>मोबाइल / इलेक्ट्रॉनिक्स</option><option>अन्य व्यवसाय</option></select></div>
+   <button class="btn primary wide" type="submit">Create Account →</button>
+  </form>
+  <p class="center" style="font-size:13px;margin:16px 0 0">पहले से अकाउंट है? <button class="linkbtn" id="toLogin">Login करें</button></p>
+ </div>
+</section>
+
+<section id="loginScreen" class="screen">
+ <div class="panel">
+  <div class="brand"><div class="brand-mark">E</div><h1>E-उधार</h1><p>आपके व्यवसाय का भरोसेमंद साथी</p></div>
+  <h2>Welcome Back</h2><p class="sub">अपने व्यवसाय में लॉगिन करें</p>
+  <form id="loginForm"><div class="field"><label>रजिस्टर्ड मोबाइल नंबर</label><input id="loginPhone" inputmode="numeric" maxlength="10" placeholder="मोबाइल नंबर" required></div><button class="btn primary wide">Login →</button></form>
+  <p class="center"><button class="linkbtn" id="toCreate">नया अकाउंट बनाएँ</button></p>
+ </div>
+</section>
+
+<div id="app">
+ <header class="app-head"><div class="app-brand"><div class="brand-mark">E</div><div><strong>E-उधार</strong><small id="businessLabel">BUSINESS ACCOUNT</small></div></div><button class="iconbtn" id="installBtn" style="display:none">＋ Install App</button><button class="iconbtn" id="settingsBtn" aria-label="सेटिंग">⚙</button></header>
+ <main class="content">
+  <section id="dashboardPage" class="page active">
+   <div class="welcome"><div><h2 id="welcomeText">नमस्कार! 👋</h2><p>आज का व्यवसाय हिसाब</p></div><span style="font-size:26px">✦</span></div>
+   <div class="balance"><small>TOTAL OUTSTANDING · कुल बकाया</small><h1 id="totalDue">₹0</h1><p>आपके ग्राहकों का कुल बाकी उधार</p></div>
+   <div class="stats">
+    <div class="stat"><div class="ico">♙</div><strong id="customerCount">0</strong><span>कुल ग्राहक</span></div>
+    <div class="stat"><div class="ico">₹</div><strong id="todayCollection">₹0</strong><span>आज की वसूली</span></div>
+    <div class="stat"><div class="ico">◷</div><strong id="dueCustomers">0</strong><span>बाकी भुगतान वाले</span></div>
+    <div class="stat"><div class="ico">✓</div><strong id="paidCustomers">0</strong><span>बिना बकाया ग्राहक</span></div>
+   </div>
+   <div class="section-title"><h3>Quick Actions</h3></div>
+   <div class="actions"><button class="action" id="quickCustomer"><b>＋</b>नया ग्राहक</button><button class="action" id="quickUdhar"><b>↗</b>नया उधार</button><button class="action" id="quickPayment"><b>₹</b>भुगतान</button></div>
+   <div class="section-title"><h3>हाल की गतिविधियाँ</h3><button id="viewLedger">सभी देखें →</button></div>
+   <div class="activity" id="recentActivity"><div class="empty">अभी कोई गतिविधि नहीं है।</div></div>
+  </section>
+  <section id="customersPage" class="page">
+   <div class="page-head"><h2>ग्राहक</h2><button class="btn primary" id="addCustomerBtn">＋ जोड़ें</button></div>
+   <input class="search" id="customerSearch" placeholder="ग्राहक का नाम या मोबाइल खोजें">
+   <div id="customerList"></div>
+  </section>
+  <section id="ledgerPage" class="page">
+   <div class="page-head"><h2>हिसाब-किताब</h2></div>
+   <div class="balance" style="margin-bottom:14px"><small>कुल बकाया उधार</small><h1 id="ledgerDue">₹0</h1><p>सभी ग्राहकों का बाकी</p></div>
+   <div id="ledgerList"></div>
+  </section>
+  <section id="reportsPage" class="page">
+   <div class="page-head"><h2>रिपोर्ट</h2></div>
+   <div class="stat"><span>कुल उधार दिया</span><strong id="totalCredit">₹0</strong></div>
+   <div class="stat" style="margin-top:10px"><span>कुल भुगतान प्राप्त</span><strong id="totalPaid">₹0</strong></div>
+   <div class="stat" style="margin-top:10px"><span>वर्तमान बकाया</span><strong id="reportDue">₹0</strong></div>
+   <p class="notice">ये रिपोर्ट इसी मोबाइल/ब्राउज़र में सेव किए गए डेटा पर आधारित है।</p>
+   <div class="section-title"><h3>डेटा बैकअप</h3></div>
+   <div class="actions"><button class="action" id="backupBtn"><b>⇩</b>बैकअप लें</button><button class="action" id="restoreBtn"><b>⇧</b>बैकअप लौटाएँ</button><button class="action" id="installHelp"><b>＋</b>ऐप इंस्टॉल</button></div>
+   <input type="file" id="restoreFile" accept="application/json" class="hidden">
+  </section>
+ </main>
+ <nav class="bottom-nav">
+  <button class="navitem active" data-page="dashboardPage"><b>⌂</b>होम</button>
+  <button class="navitem" data-page="customersPage"><b>♙</b>ग्राहक</button>
+  <button class="navitem" data-page="ledgerPage"><b>▤</b>हिसाब</button>
+  <button class="navitem" data-page="reportsPage"><b>▥</b>रिपोर्ट</button>
+ </nav>
+</div>
+
+<div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
+<script>
+const KEY='e_udhar_data_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null');
+let deferredInstallPrompt=null;
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const today=()=>new Date().toISOString().slice(0,10);
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function startApp(){ $('splash').style.opacity='0';setTimeout(()=>$('splash').remove(),380); if(data?.business){$('app').style.display='block';$('createScreen').classList.remove('active');$('loginScreen').classList.remove('active');render()}else showScreen('createScreen')}
+setTimeout(startApp,950);
+$('toLogin').onclick=()=>showScreen('loginScreen');$('toCreate').onclick=()=>showScreen('createScreen');
+$('createForm').onsubmit=e=>{e.preventDefault();const phone=$('phone').value.trim();if(!/^[6-9]\d{9}$/.test(phone)){alert('कृपया सही 10 अंकों का मोबाइल नंबर लिखें।');return}data={business:{name:$('businessName').value.trim(),owner:$('ownerName').value.trim(),phone,type:$('businessType').value},customers:[],transactions:[]};save();$('app').style.display='block';document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));render()};
+$('loginForm').onsubmit=e=>{e.preventDefault();if(data?.business?.phone===$('loginPhone').value.trim()){$('app').style.display='block';document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));render()}else alert('यह मोबाइल नंबर इस डिवाइस में बने अकाउंट से मेल नहीं खाता।')};
+function totals(){let due=0,credit=0,paid=0;data.customers.forEach(c=>due+=Number(c.due||0));data.transactions.forEach(t=>{if(t.type==='credit')credit+=t.amount;else paid+=t.amount});return{due,credit,paid}}
+function render(){if(!data)return;const t=totals();$('businessLabel').textContent=data.business.name.toUpperCase();$('welcomeText').textContent='नमस्कार, '+data.business.owner+' जी 👋';$('totalDue').textContent=money(t.due);$('ledgerDue').textContent=money(t.due);$('reportDue').textContent=money(t.due);$('totalCredit').textContent=money(t.credit);$('totalPaid').textContent=money(t.paid);$('customerCount').textContent=data.customers.length;$('dueCustomers').textContent=data.customers.filter(c=>c.due>0).length;$('paidCustomers').textContent=data.customers.filter(c=>c.due<=0).length;$('todayCollection').textContent=money(data.transactions.filter(x=>x.type==='payment'&&x.date===today()).reduce((a,b)=>a+b.amount,0));renderCustomers();renderLedger();renderRecent()}
+function renderCustomers(){const q=($('customerSearch')?.value||'').toLowerCase();const list=data.customers.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q));$('customerList').innerHTML=list.length?list.map(c=>`<div class="customer"><div class="avatar">${esc(c.name.slice(0,1))}</div><div class="customer-info"><strong>${esc(c.name)}</strong><small>${esc(c.phone||'मोबाइल नहीं दिया')}</small></div><div class="customer-balance">${money(c.due)}<small>बाकी उधार</small></div><button class="iconbtn" onclick="customerActions('${c.id}')">•••</button></div>`).join(''):'<div class="empty">अभी ग्राहक नहीं हैं। “＋ जोड़ें” से पहला ग्राहक जोड़ें।</div>'}
+function renderLedger(){const list=[...data.transactions].reverse();$('ledgerList').innerHTML=list.length?list.map(t=>{let c=data.customers.find(x=>x.id===t.customerId);return `<div class="customer"><div class="avatar">${t.type==='credit'?'↗':'₹'}</div><div class="customer-info"><strong>${esc(c?.name||'ग्राहक')}</strong><small>${t.type==='credit'?'उधार':'भुगतान'} · ${t.date}</small></div><div class="customer-balance" style="color:${t.type==='credit'?'#d84b55':'#19845b'}">${t.type==='credit'?'+':'−'}${money(t.amount)}</div></div>`}).join(''):'<div class="empty">अभी कोई लेन-देन दर्ज नहीं है।</div>'}
+function renderRecent(){const list=[...data.transactions].reverse().slice(0,4);$('recentActivity').innerHTML=list.length?list.map(t=>{let c=data.customers.find(x=>x.id===t.customerId);return `<div class="activity-row"><div class="activity-icon">${t.type==='credit'?'↗':'✓'}</div><div><strong>${esc(c?.name||'ग्राहक')}</strong><small>${t.type==='credit'?'नया उधार':'भुगतान'} · ${t.date}</small></div><div class="amount" style="color:${t.type==='credit'?'#d84b55':'#19845b'}">${t.type==='credit'?'+':'−'}${money(t.amount)}</div></div>`}).join(''):'<div class="empty">अभी कोई गतिविधि नहीं है।</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x.dataset.page===id));render()}
+document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>page(b.dataset.page));
+$('quickCustomer').onclick=$('addCustomerBtn').onclick=()=>customerForm();
+$('quickUdhar').onclick=()=>transactionForm('credit');$('quickPayment').onclick=()=>transactionForm('payment');$('viewLedger').onclick=()=>page('ledgerPage');
+$('customerSearch').oninput=renderCustomers;
+function openModal(html){$('modalCard').innerHTML=html;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function customerForm(){openModal(`<h3>नया ग्राहक जोड़ें</h3><form id="customerForm"><div class="field"><label>ग्राहक का नाम</label><input id="cName" required placeholder="पूरा नाम"></div><div class="field"><label>मोबाइल नंबर (वैकल्पिक)</label><input id="cPhone" inputmode="numeric" maxlength="10" placeholder="मोबाइल नंबर"></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">रद्द करें</button><button class="btn primary">ग्राहक सेव करें</button></div></form>`);$('customerForm').onsubmit=e=>{e.preventDefault();data.customers.push({id:crypto.randomUUID(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),due:0});save();closeModal();render()}}
+function customerActions(id){const c=data.customers.find(x=>x.id===id);if(!c)return;openModal(`<h3>${esc(c.name)}</h3><p class="sub">बाकी उधार: <b>${money(c.due)}</b></p><div class="actions"><button class="action" onclick="closeModal();transactionForm('credit','${id}')"><b>↗</b>उधार जोड़ें</button><button class="action" onclick="closeModal();transactionForm('payment','${id}')"><b>₹</b>भुगतान</button><button class="action" onclick="sendWhatsApp('${id}')"><b>◉</b>WhatsApp</button></div><div class="modal-actions"><button class="btn" onclick="closeModal()">बंद करें</button><button class="btn" style="color:#d84b55" onclick="deleteCustomer('${id}')">ग्राहक हटाएँ</button></div>`)}
+function deleteCustomer(id){if(!confirm('क्या इस ग्राहक को हटाना चाहते हैं? इससे उसके लेन-देन भी हटेंगे।'))return;data.customers=data.customers.filter(c=>c.id!==id);data.transactions=data.transactions.filter(t=>t.customerId!==id);save();closeModal();render()}
+function transactionForm(type,customerId=''){const opts=data.customers.map(c=>`<option value="${c.id}" ${c.id===customerId?'selected':''}>${esc(c.name)} — ${money(c.due)}</option>`).join('');if(!data.customers.length){alert('पहले एक ग्राहक जोड़ें।');page('customersPage');return}openModal(`<h3>${type==='credit'?'नया उधार दर्ज करें':'भुगतान दर्ज करें'}</h3><form id="txnForm"><div class="field"><label>ग्राहक चुनें</label><select id="tCustomer" required>${opts}</select></div><div class="field"><label>राशि (₹)</label><input id="tAmount" type="number" min="1" step="0.01" required placeholder="राशि लिखें"></div><div class="field"><label>विवरण (वैकल्पिक)</label><input id="tNote" placeholder="जैसे सामान / भुगतान"></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">रद्द करें</button><button class="btn primary">सेव करें</button></div></form>`);$('txnForm').onsubmit=e=>{e.preventDefault();const id=$('tCustomer').value,amount=Number($('tAmount').value);if(!amount||amount<=0)return;const c=data.customers.find(x=>x.id===id);if(type==='payment'&&amount>c.due&&!confirm('भुगतान बकाया से ज्यादा है। फिर भी दर्ज करें?'))return;c.due=Math.max(0,Number(c.due)+(type==='credit'?amount:-amount));data.transactions.push({id:crypto.randomUUID(),customerId:id,type,amount,note:$('tNote').value.trim(),date:today()});save();closeModal();render()}}
+function sendWhatsApp(id){const c=data.customers.find(x=>x.id===id);if(!c?.phone){alert('इस ग्राहक का मोबाइल नंबर उपलब्ध नहीं है।');return}const msg=`नमस्कार ${c.name} जी, ${data.business.name} की ओर से आपके खाते में ${money(c.due)} बाकी है। कृपया भुगतान की सुविधा अनुसार व्यवस्था करें। धन्यवाद।`;window.open('https://wa.me/91'+c.phone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank')}
+$('backupBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='e-udhar-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.business||!Array.isArray(d.customers)||!Array.isArray(d.transactions))throw Error();if(confirm('मौजूदा डेटा की जगह बैकअप डेटा लोड होगा। जारी रखें?')){data=d;save();render();alert('बैकअप सफलतापूर्वक लोड हो गया।')}}catch{alert('यह सही E-उधार बैकअप फाइल नहीं है।')}e.target.value=''};
+$('settingsBtn').onclick=()=>openModal(`<h3>व्यवसाय सेटिंग</h3><p><b>${esc(data.business.name)}</b></p><p class="sub">मालिक: ${esc(data.business.owner)}<br>मोबाइल: ${esc(data.business.phone)}<br>प्रकार: ${esc(data.business.type)}</p><p class="notice">यह शुरुआती संस्करण डेटा इसी ब्राउज़र में सेव करता है। दूसरे मोबाइल में अपने आप सिंक नहीं होगा। नियमित बैकअप लें।</p><div class="modal-actions"><button class="btn" onclick="closeModal()">बंद करें</button><button class="btn" style="color:#d84b55" onclick="if(confirm('लॉगआउट करें?')){closeModal();$('app').style.display='none';showScreen('loginScreen')}">Logout</button></div>`);
+$('installHelp').onclick=()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt()}else alert('Chrome के ⋮ मेन्यू में “Add to Home screen” या “Install app” चुनें।')};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn').style.display='inline-block'});
+$('installBtn').onclick=async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').style.display='none'}};
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.log('SW registration:',err)))}
+</script>
+</body>
+</html>
